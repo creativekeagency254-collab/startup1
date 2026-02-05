@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: 15 91 181;
+    --primary-light: 43 116 209;
+    --primary-dark: 10 74 153;
+    --success: 23 166 115;
+    --neutral-bg: 246 247 251;
+    --neutral-surface: 255 255 255;
+    --neutral-text: 11 18 32;
+    --neutral-muted: 88 96 112;
+    --escrow-bg: 230 248 243;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-gray-200;
+  }
+  body {
+    @apply bg-neutral-bg text-neutral-text;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
