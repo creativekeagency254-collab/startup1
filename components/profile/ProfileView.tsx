@@ -65,6 +65,12 @@ interface ProfileViewProps {
 
 export default function ProfileView({ profile, theme }: ProfileViewProps) {
     const [isShareModalOpen, setIsShareModalOpen] = React.useState(false);
+    const [mounted, setMounted] = React.useState(false);
+
+    React.useEffect(() => {
+        setMounted(true);
+    }, []);
+
     const isGlass = theme === 'glass';
 
     const baseClasses = isGlass
@@ -250,7 +256,9 @@ export default function ProfileView({ profile, theme }: ProfileViewProps) {
                                             <div className={`p-2 rounded-xl ${isGlass ? 'bg-white/10' : 'bg-white shadow-sm'}`}>
                                                 <Clock className="h-4 w-4 text-blue-500" />
                                             </div>
-                                            <span className="text-sm font-bold">{new Date(slot).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                                            <span className="text-sm font-bold">
+                                                {mounted ? new Date(slot).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '--:--'}
+                                            </span>
                                         </div>
                                         <Badge className="bg-emerald-500/10 text-emerald-500 border-emerald-500/20">Available</Badge>
                                     </div>
